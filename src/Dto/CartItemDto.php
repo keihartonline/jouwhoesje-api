@@ -26,6 +26,7 @@ final readonly class CartItemDto
         public bool $needsRelatedDevicesCheck = false,
         public ?string $deviceName = null,
         public int $unitPriceNet = 0,
+        public bool $giftPackagingIsFree = false,
     ) {}
 
     public static function fromArray(array $data): self
@@ -52,6 +53,7 @@ final readonly class CartItemDto
             needsRelatedDevicesCheck: (bool) ($data['needs_related_devices_check'] ?? false),
             deviceName: $data['device_name'] ?? null,
             unitPriceNet: (int) ($data['unit_price_net'] ?? 0),
+            giftPackagingIsFree: (bool) ($data['gift_packaging_is_free'] ?? false),
         );
     }
 }
