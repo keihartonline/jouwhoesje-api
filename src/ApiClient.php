@@ -20,6 +20,8 @@ class ApiClient
 
     private ?string $orderToken = null;
 
+    private ?string $attribution = null;
+
     private bool $throwError = true;
 
     private ?UploadedFile $file = null;
@@ -107,6 +109,11 @@ class ApiClient
         $this->orderToken = $orderToken;
     }
 
+    public function setAttribution(?string $attribution = null): void
+    {
+        $this->attribution = $attribution;
+    }
+
     public function throwError(bool $value = true): self
     {
         $this->throwError = $value;
@@ -166,6 +173,13 @@ class ApiClient
                 fn ($client) => $client->withHeader(
                     'X-Order-Token',
                     $this->orderToken
+                )
+            )
+            ->when(
+                $this->attribution !== null,
+                fn ($client) => $client->withHeader(
+                    'X-Attribution',
+                    base64_encode($this->attribution)
                 )
             )
             ->when(

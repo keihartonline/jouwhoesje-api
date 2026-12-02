@@ -41,6 +41,7 @@ readonly class ApiService
     ) {
         $this->client->setCartToken($request->cookie('cart_token'));
         $this->client->setOrderToken($request->cookie('order_token'));
+        $this->client->setAttribution($request->cookie('attribution'));
     }
 
     /**
