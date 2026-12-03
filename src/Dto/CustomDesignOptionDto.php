@@ -10,6 +10,7 @@ final readonly class CustomDesignOptionDto
      * @param  string[]  $skus
      * @param  int[]  $prices
      * @param  CustomDesignOptionDto[]  $options
+     * @param  CustomDesignHighlightDto[]  $highlights
      */
     public function __construct(
         public array $skus,
@@ -22,6 +23,7 @@ final readonly class CustomDesignOptionDto
         public ?MediaDto $firstMedia = null,
         public StockStatusEnum $stockStatus = StockStatusEnum::IN_STOCK,
         public bool $disabled = false,
+        public array $highlights = [],
     ) {}
 
     public static function fromArray(array $data): self
@@ -45,6 +47,10 @@ final readonly class CustomDesignOptionDto
                 : null,
             stockStatus: StockStatusEnum::tryFrom($data['stock_status'] ?? '') ?? StockStatusEnum::IN_STOCK,
             disabled: $data['disabled'] ?? false,
+            highlights: array_map(
+                fn (array $row) => CustomDesignHighlightDto::fromArray($row),
+                $data['highlights'] ?? []
+            ),
         );
     }
 }
