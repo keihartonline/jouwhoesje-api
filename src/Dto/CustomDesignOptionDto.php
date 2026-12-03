@@ -24,6 +24,7 @@ final readonly class CustomDesignOptionDto
         public StockStatusEnum $stockStatus = StockStatusEnum::IN_STOCK,
         public bool $disabled = false,
         public array $highlights = [],
+        public ?string $title = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -51,6 +52,7 @@ final readonly class CustomDesignOptionDto
                 fn (array $row) => CustomDesignHighlightDto::fromArray($row),
                 $data['highlights'] ?? []
             ),
+            title: $data['title'] ?? null,
         );
     }
 }
