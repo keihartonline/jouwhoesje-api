@@ -15,6 +15,7 @@ final class ResultDto
      * @param  LabelEnum[]  $labels
      * @param  array<string, string>  $alternates
      * @param  MediaDto[]  $media
+     * @param  CustomDesignHighlightDto[]  $highlights
      */
     public function __construct(
         public string $id,
@@ -50,6 +51,7 @@ final class ResultDto
         public array $media,
         public ?DeviceDto $device = null,
         public ?string $metaTitle = null,
+        public array $highlights = [],
     ) {}
 
     public function firstMedia(): ?MediaDto
@@ -122,6 +124,10 @@ final class ResultDto
                 ? DeviceDto::fromArray($data['device'])
                 : null,
             metaTitle: $data['meta_title'] ?? null,
+            highlights: array_map(
+                fn (array $row) => CustomDesignHighlightDto::fromArray($row),
+                $data['highlights'] ?? []
+            ),
         );
     }
 }
