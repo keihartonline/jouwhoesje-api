@@ -8,6 +8,7 @@ final readonly class CustomDesignHighlightDto
         public string $title,
         public ?string $description,
         public ?MediaDto $media,
+        public bool $showBrandLogo = false,
     ) {}
 
     public static function fromArray(array $data): self
@@ -18,6 +19,7 @@ final readonly class CustomDesignHighlightDto
             media: ! blank($data['media'] ?? null)
                 ? MediaDto::fromArray($data['media'])
                 : null,
+            showBrandLogo: $data['show_brand_logo'] ?? false,
         );
     }
 }

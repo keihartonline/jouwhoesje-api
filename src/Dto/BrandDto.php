@@ -24,6 +24,7 @@ final readonly class BrandDto
         public ?string $customDesignText = null,
         public ?string $coversIntro = null,
         public ?string $coversDescription = null,
+        public ?MediaDto $logo = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -50,6 +51,9 @@ final readonly class BrandDto
             customDesignText: $data['custom_design_text'] ?? null,
             coversIntro: $data['covers_intro'] ?? null,
             coversDescription: $data['covers_description'] ?? null,
+            logo: ! blank($data['logo'] ?? null)
+                ? MediaDto::fromArray($data['logo'])
+                : null,
         );
     }
 }
