@@ -15,7 +15,6 @@ final readonly class CustomDesignDto
         public MaskDto $mask,
         public string $name,
         public int $price,
-        public bool $canHaveContainFitType,
         public ?string $preview,
         public ?UploadDto $upload,
         /** @var UploadDto[] */
@@ -39,7 +38,6 @@ final readonly class CustomDesignDto
             mask: MaskDto::fromArray($data['mask']),
             name: $data['name'],
             price: $data['price'],
-            canHaveContainFitType: $data['can_have_contain_fit_type'],
             preview: $data['preview'],
             upload: ! blank($data['upload']) ? UploadDto::fromArray($data['upload']) : null,
             recentUploads: array_map(
