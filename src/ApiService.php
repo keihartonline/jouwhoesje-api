@@ -26,6 +26,7 @@ use KeihartOnline\JouwHoesjeApi\Dto\ReturnableItemDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ReturnRequestDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ShippingRuleDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ShopDto;
+use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignModeEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\FilterEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\ProductTypeEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\VatNumberStatusEnum;
@@ -623,6 +624,22 @@ readonly class ApiService
         }
 
         return false;
+    }
+
+    /**
+     * @throws ApiException
+     * @throws Throwable
+     */
+    public function setModeForCustomDesign(
+        string $customDesignToken,
+        CustomDesignModeEnum $mode
+    ): bool {
+        $response = $this->client
+            ->post(sprintf('/custom-designs/%s/set-mode', $customDesignToken), [
+                'mode' => $mode->value,
+            ]);
+
+        return $response->successful();
     }
 
     /**

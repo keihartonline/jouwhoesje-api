@@ -2,6 +2,7 @@
 
 namespace KeihartOnline\JouwHoesjeApi\Dto;
 
+use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignModeEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignQualityEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignWarningTextEnum;
 
@@ -24,6 +25,9 @@ final readonly class CustomDesignDto
         public DimensionsDto $dimensions,
         public array $colourVariants,
         public ?CustomDesignWarningTextEnum $warningText,
+        public ?CustomDesignModeEnum $mode = null,
+        /** @var UploadDto[] */
+        public array $stickerUploads = [],
     ) {}
 
     public static function fromArray(array $data): self
@@ -52,6 +56,11 @@ final readonly class CustomDesignDto
             warningText: ! blank($data['warning_text'])
                 ? CustomDesignWarningTextEnum::from($data['warning_text'])
                 : null,
+            mode: CustomDesignModeEnum::tryFrom($data['mode'] ?? ''),
+            stickerUploads: array_map(
+                fn (array $row) => UploadDto::fromArray($row),
+                $data['sticker_uploads'] ?? []
+            ),
         );
     }
 }
