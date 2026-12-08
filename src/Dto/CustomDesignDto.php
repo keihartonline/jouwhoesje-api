@@ -27,6 +27,8 @@ final readonly class CustomDesignDto
         public ?CustomDesignModeEnum $mode = null,
         /** @var UploadDto[] */
         public array $stickerUploads = [],
+        // De foto met het gekozen effect, zonder effect null
+        public ?string $effectUpload = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -59,6 +61,7 @@ final readonly class CustomDesignDto
                 fn (array $row) => UploadDto::fromArray($row),
                 $data['sticker_uploads'] ?? []
             ),
+            effectUpload: $data['effect_upload'] ?? null,
         );
     }
 }
