@@ -21,6 +21,8 @@ final readonly class MaskDto
         public ?string $svgHoles = null,
         // Percentage van de breedte van het drukvlak; null is gewoon het midden
         public ?float $centerX = null,
+        // Geschatte breedte van de boekrug rond centerX, in dezelfde procenten
+        public ?float $spineWidth = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -41,6 +43,7 @@ final readonly class MaskDto
             svgOutline: $data['svg_outline'] ?? null,
             svgHoles: $data['svg_holes'] ?? null,
             centerX: $data['center_x'] ?? null,
+            spineWidth: $data['spine_width'] ?? null,
         );
     }
 }
