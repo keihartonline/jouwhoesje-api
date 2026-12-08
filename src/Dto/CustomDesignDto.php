@@ -5,6 +5,7 @@ namespace KeihartOnline\JouwHoesjeApi\Dto;
 use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignModeEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignQualityEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignWarningTextEnum;
+use KeihartOnline\JouwHoesjeApi\Enums\ProductGroupCategoryEnum;
 
 final readonly class CustomDesignDto
 {
@@ -29,6 +30,7 @@ final readonly class CustomDesignDto
         public array $stickerUploads = [],
         // De foto met het gekozen effect, zonder effect null
         public ?string $effectUpload = null,
+        public ?ProductGroupCategoryEnum $category = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -62,6 +64,7 @@ final readonly class CustomDesignDto
                 $data['sticker_uploads'] ?? []
             ),
             effectUpload: $data['effect_upload'] ?? null,
+            category: ProductGroupCategoryEnum::tryFrom($data['category'] ?? ''),
         );
     }
 }
