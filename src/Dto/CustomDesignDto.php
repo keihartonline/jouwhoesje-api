@@ -31,6 +31,8 @@ final readonly class CustomDesignDto
         // De foto met het gekozen effect, zonder effect null
         public ?string $effectUpload = null,
         public ?ProductGroupCategoryEnum $category = null,
+        // Tegelbare nerf die over het ontwerp ligt
+        public ?string $grain = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -65,6 +67,7 @@ final readonly class CustomDesignDto
             ),
             effectUpload: $data['effect_upload'] ?? null,
             category: ProductGroupCategoryEnum::tryFrom($data['category'] ?? ''),
+            grain: $data['grain'] ?? null,
         );
     }
 }
