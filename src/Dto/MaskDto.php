@@ -17,6 +17,8 @@ final readonly class MaskDto
         public MediaDto $bottomMedia,
         public MediaDto $topMedia,
         public MediaDto $maskMedia,
+        public ?string $svgOutline = null,
+        public ?string $svgHoles = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -34,6 +36,8 @@ final readonly class MaskDto
             bottomMedia: MediaDto::fromArray($data['bottom_media']),
             topMedia: MediaDto::fromArray($data['top_media']),
             maskMedia: MediaDto::fromArray($data['mask_media']),
+            svgOutline: $data['svg_outline'] ?? null,
+            svgHoles: $data['svg_holes'] ?? null,
         );
     }
 }
