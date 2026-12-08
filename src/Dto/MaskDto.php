@@ -19,6 +19,8 @@ final readonly class MaskDto
         public MediaDto $maskMedia,
         public ?string $svgOutline = null,
         public ?string $svgHoles = null,
+        // Percentage van de breedte van het drukvlak; null is gewoon het midden
+        public ?float $centerX = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -38,6 +40,7 @@ final readonly class MaskDto
             maskMedia: MediaDto::fromArray($data['mask_media']),
             svgOutline: $data['svg_outline'] ?? null,
             svgHoles: $data['svg_holes'] ?? null,
+            centerX: $data['center_x'] ?? null,
         );
     }
 }
