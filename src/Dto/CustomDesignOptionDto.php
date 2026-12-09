@@ -25,6 +25,8 @@ final readonly class CustomDesignOptionDto
         public bool $disabled = false,
         public array $highlights = [],
         public ?string $title = null,
+        public ?string $illustrationSvg = null,
+        public ?string $printAreaSvg = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -53,6 +55,8 @@ final readonly class CustomDesignOptionDto
                 $data['highlights'] ?? []
             ),
             title: $data['title'] ?? null,
+            illustrationSvg: $data['illustration_svg'] ?? null,
+            printAreaSvg: $data['print_area_svg'] ?? null,
         );
     }
 }
