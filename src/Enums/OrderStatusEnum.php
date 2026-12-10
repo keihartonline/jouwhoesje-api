@@ -26,6 +26,22 @@ enum OrderStatusEnum: string
         };
     }
 
+    public function shortLabel(): string
+    {
+        return self::getShortLabel($this);
+    }
+
+    public static function getShortLabel(self $value): string
+    {
+        return match ($value) {
+            self::NEW => 'Nieuw',
+            self::SUBMITTED => 'Overgedr.',
+            self::PROCESSING => 'Bezig',
+            self::SHIPPED => 'Verzonden',
+            self::CANCELED => 'Geann.',
+        };
+    }
+
     public function isMinimal(self $other): bool
     {
         return $this->rank() >= $other->rank();
