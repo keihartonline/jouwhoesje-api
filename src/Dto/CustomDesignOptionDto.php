@@ -27,7 +27,14 @@ final readonly class CustomDesignOptionDto
         public ?string $title = null,
         public ?string $illustrationSvg = null,
         public ?string $printAreaSvg = null,
+        // Alleen op de opties binnen een type met meerdere uitvoeringen
+        public ?string $variantLabel = null,
     ) {}
+
+    public function hasVariants(): bool
+    {
+        return ($this->options[0]->variantLabel ?? null) !== null;
+    }
 
     public static function fromArray(array $data): self
     {
@@ -57,6 +64,7 @@ final readonly class CustomDesignOptionDto
             title: $data['title'] ?? null,
             illustrationSvg: $data['illustration_svg'] ?? null,
             printAreaSvg: $data['print_area_svg'] ?? null,
+            variantLabel: $data['variant_label'] ?? null,
         );
     }
 }
