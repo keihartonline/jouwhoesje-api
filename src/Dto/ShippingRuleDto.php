@@ -20,6 +20,8 @@ final readonly class ShippingRuleDto
         public ?string $estimatedDelivery,
         public ?string $estimatedDeliveryShort,
         public string $countryCode,
+        public ?string $christmasMessage = null,
+        public ?bool $christmasOnTime = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -38,6 +40,8 @@ final readonly class ShippingRuleDto
             estimatedDelivery: $data['estimated_delivery'],
             estimatedDeliveryShort: $data['estimated_delivery_short'],
             countryCode: $data['country_code'],
+            christmasMessage: $data['christmas_message'] ?? null,
+            christmasOnTime: $data['christmas_on_time'] ?? null,
         );
     }
 }
