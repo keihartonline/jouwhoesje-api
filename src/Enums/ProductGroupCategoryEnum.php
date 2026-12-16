@@ -18,7 +18,7 @@ enum ProductGroupCategoryEnum: string
         return match ($value) {
             self::BACK_PRINTED => 'Hoesje met bedrukking op achterkant',
             self::FULLY_PRINTED => 'Hoesje met bedrukking op achterkant en randen',
-            self::BOOK_CASES => 'Portemonnee hoesje (Bookcase)',
+            self::BOOK_CASES => 'Portemonneehoesje (Bookcase)',
         };
     }
 
