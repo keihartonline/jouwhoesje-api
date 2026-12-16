@@ -52,6 +52,7 @@ final class ResultDto
         public ?DeviceDto $device = null,
         public ?string $metaTitle = null,
         public array $highlights = [],
+        public ?int $designId = null,
     ) {}
 
     public function firstMedia(): ?MediaDto
@@ -128,6 +129,7 @@ final class ResultDto
                 fn (array $row) => CustomDesignHighlightDto::fromArray($row),
                 $data['highlights'] ?? []
             ),
+            designId: $data['design_id'] ?? null,
         );
     }
 }

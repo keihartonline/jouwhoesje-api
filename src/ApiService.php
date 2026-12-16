@@ -21,6 +21,7 @@ use KeihartOnline\JouwHoesjeApi\Dto\PaymentAttemptDto;
 use KeihartOnline\JouwHoesjeApi\Dto\QuestionDto;
 use KeihartOnline\JouwHoesjeApi\Dto\QuestionGroupDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ResultCompactDto;
+use KeihartOnline\JouwHoesjeApi\Dto\ResultDeviceDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ResultDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ReturnableItemDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ReturnRequestDto;
@@ -279,6 +280,26 @@ readonly class ApiService
         }
 
         throw new ApiException('Geen geldige cover gevonden.');
+    }
+
+    /**
+     * @return ResultDeviceDto[]
+     *
+     * @throws ApiException
+     * @throws Throwable
+     */
+    public function getResultDevices(string $slug): array
+    {
+        $response = $this->client->get('/results/'.$slug.'/devices');
+
+        if (! $response->successful()) {
+            throw new ApiException('Devices ophalen mislukte.');
+        }
+
+        return array_map(
+            fn (array $record) => ResultDeviceDto::fromArray($record),
+            $response->json()['data']
+        );
     }
 
     /**
