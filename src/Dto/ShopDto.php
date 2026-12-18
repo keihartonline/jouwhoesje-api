@@ -9,6 +9,7 @@ final readonly class ShopDto
      * @param  PaymentMethodDto[]  $primaryPaymentMethods
      * @param  CountryDto[]  $countries
      * @param  HostnameDto[]  $hostnames
+     * @param  array<int, array{cutoff: string, delivery_first: ?string, delivery_last: ?string}>  $upcomingCutoffs
      */
     public function __construct(
         public int $shopId,
@@ -35,6 +36,7 @@ final readonly class ShopDto
         public array $primaryPaymentMethods = [],
         public ?string $bannerText = null,
         public ?string $bannerTerms = null,
+        public array $upcomingCutoffs = [],
     ) {}
 
     public static function fromArray(array $data): self
@@ -83,6 +85,7 @@ final readonly class ShopDto
             ),
             bannerText: $data['banner_text'] ?? null,
             bannerTerms: $data['banner_terms'] ?? null,
+            upcomingCutoffs: $data['upcoming_cutoffs'] ?? [],
         );
     }
 }
