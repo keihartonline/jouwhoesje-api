@@ -9,6 +9,7 @@ use Illuminate\Http\Client\Response;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Str;
 use KeihartOnline\JouwHoesjeApi\Contracts\TokenResolverInterface;
 use KeihartOnline\JouwHoesjeApi\Exceptions\ApiException;
 use KeihartOnline\JouwHoesjeApi\Exceptions\CartLockedException;
@@ -90,9 +91,9 @@ class ApiClient
                 throw $e;
             }
 
-            Log::error("API {$method} error: {$e->getMessage()}", [
-                'endpoint' => $endpoint,
-                'data' => $data,
+            // Geen data of querystring: daar staan klantgegevens in
+            Log::error(preg_replace('/\?\S*/', '', "API {$method} error: {$e->getMessage()}"), [
+                'endpoint' => Str::before($endpoint, '?'),
             ]);
 
             throw $e;
