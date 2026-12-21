@@ -23,6 +23,7 @@ final readonly class MaskDto
         public ?float $centerX = null,
         // Geschatte breedte van de boekrug rond centerX, in dezelfde procenten
         public ?float $spineWidth = null,
+        public bool $allowsTransparentBackground = true,
     ) {}
 
     public static function fromArray(array $data): self
@@ -44,6 +45,7 @@ final readonly class MaskDto
             svgHoles: $data['svg_holes'] ?? null,
             centerX: $data['center_x'] ?? null,
             spineWidth: $data['spine_width'] ?? null,
+            allowsTransparentBackground: $data['allows_transparent_background'] ?? true,
         );
     }
 }
