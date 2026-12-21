@@ -7,7 +7,7 @@ use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignEffectEnum;
 final readonly class CustomDesignSettingsDto
 {
     /**
-     * @param  array{background: ?string, stickers: array<int, array{uploadId: int, x: float, y: float, width: float, rotation: float}>}|null  $stickerData  x/y is the centre of a sticker; x, y and width are percentages of the print area
+     * @param  array{background: ?string, backgroundTextureId: ?int, stickers: array<int, array{uploadId: int, x: float, y: float, width: float, rotation: float}>}|null  $stickerData  x/y is the centre of a sticker; x, y and width are percentages of the print area
      */
     public function __construct(
         public CustomDesignEffectEnum $effect,

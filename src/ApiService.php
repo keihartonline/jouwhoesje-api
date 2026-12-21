@@ -27,6 +27,7 @@ use KeihartOnline\JouwHoesjeApi\Dto\ReturnableItemDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ReturnRequestDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ShippingRuleDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ShopDto;
+use KeihartOnline\JouwHoesjeApi\Dto\StickerTextureDto;
 use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignModeEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\FilterEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\ProductTypeEnum;
@@ -101,6 +102,26 @@ readonly class ApiService
         }
 
         throw new ApiException('Geen geldige design collectie gevonden.');
+    }
+
+    /**
+     * @return StickerTextureDto[]
+     *
+     * @throws ApiException
+     * @throws Throwable
+     */
+    public function getStickerTextures(): array
+    {
+        $response = $this->client->get('/sticker-textures');
+
+        if ($response->successful()) {
+            return array_map(
+                fn (array $record) => StickerTextureDto::fromArray($record),
+                $response->json()['data']
+            );
+        }
+
+        throw new ApiException('Geen stickertexturen gevonden.');
     }
 
     /**
