@@ -669,12 +669,17 @@ readonly class ApiService
      */
     public function uploadForCustomDesign(
         string $customDesignToken,
-        UploadedFile $file
+        UploadedFile $file,
+        ?int $originalWidth = null,
+        ?int $originalHeight = null
     ): bool {
         $response = $this->client
             ->setAttachment($file)
             ->setTimeout(30)
-            ->post(sprintf('/custom-designs/%s/upload', $customDesignToken));
+            ->post(sprintf('/custom-designs/%s/upload', $customDesignToken), array_filter([
+                'original_width' => $originalWidth,
+                'original_height' => $originalHeight,
+            ]));
 
         if ($response->successful()) {
             return true;
