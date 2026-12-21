@@ -16,6 +16,7 @@ use KeihartOnline\JouwHoesjeApi\Dto\DesignCollectionDto;
 use KeihartOnline\JouwHoesjeApi\Dto\DeviceDto;
 use KeihartOnline\JouwHoesjeApi\Dto\DocumentVersionDto;
 use KeihartOnline\JouwHoesjeApi\Dto\FilterDto;
+use KeihartOnline\JouwHoesjeApi\Dto\FontDto;
 use KeihartOnline\JouwHoesjeApi\Dto\OrderDto;
 use KeihartOnline\JouwHoesjeApi\Dto\PaymentAttemptDto;
 use KeihartOnline\JouwHoesjeApi\Dto\QuestionDto;
@@ -122,6 +123,43 @@ readonly class ApiService
         }
 
         throw new ApiException('Geen stickertexturen gevonden.');
+    }
+
+    /**
+     * @return FontDto[]
+     *
+     * @throws ApiException
+     * @throws Throwable
+     */
+    public function getFonts(): array
+    {
+        $response = $this->client->get('/fonts');
+
+        if ($response->successful()) {
+            return array_map(
+                fn (array $record) => FontDto::fromArray($record),
+                $response->json()['data']
+            );
+        }
+
+        throw new ApiException('Geen fonts gevonden.');
+    }
+
+    /**
+     * Zwarte letters op transparant als PNG, de website kleurt hem in.
+     *
+     * @throws ApiException
+     * @throws Throwable
+     */
+    public function getTextPreview(int $fontId, string $text): string
+    {
+        $response = $this->client->get('/custom-design-texts/preview', ['font' => $fontId, 'text' => $text]);
+
+        if ($response->successful()) {
+            return $response->body();
+        }
+
+        throw new ApiException('Geen tekstvoorbeeld gevonden.');
     }
 
     /**
