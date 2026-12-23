@@ -21,6 +21,7 @@ final readonly class ContentPageDto
         public ?MediaDto $hero,
         public array $examples,
         public array $locales,
+        public ?string $faqTag = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -38,6 +39,7 @@ final readonly class ContentPageDto
                 : null,
             examples: array_map(MediaDto::fromArray(...), $data['examples'] ?? []),
             locales: $data['locales'] ?? [],
+            faqTag: $data['faq_tag'] ?? null,
         );
     }
 }
