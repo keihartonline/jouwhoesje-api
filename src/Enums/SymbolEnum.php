@@ -9,22 +9,22 @@ enum SymbolEnum: string
     case HEART_OUTLINE = '♡';
     case STAR = '★';
     case STAR_OUTLINE = '☆';
-    case MOON = '☾';
-    case CHECK = '✓';
     case SMILE = '☺';
+    case WINK = '😉';
     case SAD = '☹';
     case SUN = '☀';
-    case FLOWER = '✿';
-    case CROWN = '♛';
-    case PAW = '🐾';
-    case FLAME = '🔥';
+    case MOON = '☾';
     case BOLT = '⚡';
+    case FLAME = '🔥';
+    case FLOWER = '✿';
     case CLOVER = '🍀';
     case BUTTERFLY = '🦋';
+    case PAW = '🐾';
     case BALLOON = '🎈';
     case GIFT = '🎁';
     case TROPHY = '🏆';
-    case WINK = '😉';
+    case CROWN = '♛';
+    case CHECK = '✓';
 
     public static function characters(): string
     {
@@ -39,22 +39,22 @@ enum SymbolEnum: string
             self::HEART_OUTLINE => 'heart',
             self::STAR => 'star-filled',
             self::STAR_OUTLINE => 'star',
-            self::MOON => 'moon-filled',
-            self::CHECK => 'check',
             self::SMILE => 'mood-smile-filled',
+            self::WINK => 'mood-wink-filled',
             self::SAD => 'mood-sad-filled',
             self::SUN => 'sun-filled',
-            self::FLOWER => 'flower-filled',
-            self::CROWN => 'crown-filled',
-            self::PAW => 'paw-filled',
-            self::FLAME => 'flame-filled',
+            self::MOON => 'moon-filled',
             self::BOLT => 'bolt-filled',
+            self::FLAME => 'flame-filled',
+            self::FLOWER => 'flower-filled',
             self::CLOVER => 'clover-filled',
             self::BUTTERFLY => 'butterfly-filled',
+            self::PAW => 'paw-filled',
             self::BALLOON => 'balloon-filled',
             self::GIFT => 'gift-filled',
             self::TROPHY => 'trophy-filled',
-            self::WINK => 'mood-wink-filled',
+            self::CROWN => 'crown-filled',
+            self::CHECK => 'check',
         };
     }
 }
