@@ -13,6 +13,7 @@ final readonly class ContentPageDto
     public function __construct(
         public ContentPageTypeEnum $type,
         public string $title,
+        public ?string $subtitle,
         public string $intro,
         public ?string $description,
         public string $metaTitle,
@@ -27,6 +28,7 @@ final readonly class ContentPageDto
         return new self(
             type: ContentPageTypeEnum::from($data['type']),
             title: $data['title'],
+            subtitle: $data['subtitle'] ?? null,
             intro: $data['intro'],
             description: $data['description'] ?? null,
             metaTitle: $data['meta_title'],
