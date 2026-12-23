@@ -7,6 +7,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Pagination\LengthAwarePaginator;
 use KeihartOnline\JouwHoesjeApi\Dto\BrandDto;
 use KeihartOnline\JouwHoesjeApi\Dto\CartDto;
+use KeihartOnline\JouwHoesjeApi\Dto\ContentPageDto;
 use KeihartOnline\JouwHoesjeApi\Dto\CreatedCustomDesignDto;
 use KeihartOnline\JouwHoesjeApi\Dto\CustomDesignDto;
 use KeihartOnline\JouwHoesjeApi\Dto\CustomDesignFeedItemDto;
@@ -29,6 +30,7 @@ use KeihartOnline\JouwHoesjeApi\Dto\ReturnRequestDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ShippingRuleDto;
 use KeihartOnline\JouwHoesjeApi\Dto\ShopDto;
 use KeihartOnline\JouwHoesjeApi\Dto\StickerTextureDto;
+use KeihartOnline\JouwHoesjeApi\Enums\ContentPageTypeEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\CustomDesignModeEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\FilterEnum;
 use KeihartOnline\JouwHoesjeApi\Enums\ProductTypeEnum;
@@ -1039,6 +1041,29 @@ readonly class ApiService
         }
 
         throw new ApiException('Geen document teruggekregen.');
+    }
+
+    /**
+     * Null zolang de pagina niet vertaald is voor de taal van de shop.
+     *
+     * @throws ApiException
+     * @throws Throwable
+     */
+    public function getContentPage(ContentPageTypeEnum $type): ?ContentPageDto
+    {
+        $response = $this->client
+            ->throwError(false)
+            ->get('/content-pages/'.$type->value);
+
+        if ($response->successful()) {
+            return ContentPageDto::fromArray($response->json()['data']);
+        }
+
+        if ($response->status() === 404) {
+            return null;
+        }
+
+        throw new ApiException('Geen contentpagina teruggekregen.');
     }
 
     /**
