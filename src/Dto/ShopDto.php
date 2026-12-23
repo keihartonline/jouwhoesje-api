@@ -37,6 +37,7 @@ final readonly class ShopDto
         public ?string $bannerText = null,
         public ?string $bannerTerms = null,
         public array $upcomingCutoffs = [],
+        public ?int $designPriceFrom = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -86,6 +87,7 @@ final readonly class ShopDto
             bannerText: $data['banner_text'] ?? null,
             bannerTerms: $data['banner_terms'] ?? null,
             upcomingCutoffs: $data['upcoming_cutoffs'] ?? [],
+            designPriceFrom: $data['design_price_from'] ?? null,
         );
     }
 }
