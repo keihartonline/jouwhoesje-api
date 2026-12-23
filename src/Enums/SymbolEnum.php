@@ -17,6 +17,14 @@ enum SymbolEnum: string
     case FLOWER = '✿';
     case CROWN = '♛';
     case PAW = '🐾';
+    case FLAME = '🔥';
+    case BOLT = '⚡';
+    case CLOVER = '🍀';
+    case BUTTERFLY = '🦋';
+    case BALLOON = '🎈';
+    case GIFT = '🎁';
+    case TROPHY = '🏆';
+    case WINK = '😉';
 
     public static function characters(): string
     {
@@ -39,6 +47,14 @@ enum SymbolEnum: string
             self::FLOWER => 'flower-filled',
             self::CROWN => 'crown-filled',
             self::PAW => 'paw-filled',
+            self::FLAME => 'flame-filled',
+            self::BOLT => 'bolt-filled',
+            self::CLOVER => 'clover-filled',
+            self::BUTTERFLY => 'butterfly-filled',
+            self::BALLOON => 'balloon-filled',
+            self::GIFT => 'gift-filled',
+            self::TROPHY => 'trophy-filled',
+            self::WINK => 'mood-wink-filled',
         };
     }
 }
