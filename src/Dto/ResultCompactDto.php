@@ -33,6 +33,7 @@ final readonly class ResultCompactDto
         public array $labels = [],
         public ?MediaDto $firstMedia = null,
         public ?string $nameAddition = null,
+        public ?string $material = null,
     ) {}
 
     public function firstMediaUrl(): ?string
@@ -70,6 +71,7 @@ final readonly class ResultCompactDto
                 ? MediaDto::fromArray($data['media'][0])
                 : null,
             nameAddition: $data['name_addition'] ?? null,
+            material: $data['material'] ?? null,
         );
     }
 }

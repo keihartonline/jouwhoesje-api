@@ -15,6 +15,7 @@ final readonly class CustomDesignFeedItemDto
         public ?string $brandName,
         public int $minPrice,
         public ?MediaDto $media = null,
+        public ?string $material = null,
     ) {}
 
     public static function fromArray(array $data): self
@@ -30,6 +31,7 @@ final readonly class CustomDesignFeedItemDto
             media: ! blank($data['media'] ?? null)
                 ? MediaDto::fromArray($data['media'])
                 : null,
+            material: $data['material'] ?? null,
         );
     }
 }
