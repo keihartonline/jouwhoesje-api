@@ -34,6 +34,7 @@ final readonly class ResultCompactDto
         public ?MediaDto $firstMedia = null,
         public ?string $nameAddition = null,
         public ?string $material = null,
+        public ?string $description = null,
     ) {}
 
     public function firstMediaUrl(): ?string
@@ -72,6 +73,7 @@ final readonly class ResultCompactDto
                 : null,
             nameAddition: $data['name_addition'] ?? null,
             material: $data['material'] ?? null,
+            description: $data['description'] ?? null,
         );
     }
 }

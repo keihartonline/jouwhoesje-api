@@ -296,12 +296,14 @@ readonly class ApiService
         ?int $page = null,
         array $hardFilters = [],
         array $softFilters = [],
+        bool $withDescription = false,
     ): LengthAwarePaginator {
         $query = array_filter([
             'per_page' => $perPage,
             'page' => $page,
             'hard_filters' => $hardFilters,
             'soft_filters' => $softFilters,
+            'with_description' => (int) $withDescription,
         ]);
 
         $response = $this->client->get('/results', $query);
