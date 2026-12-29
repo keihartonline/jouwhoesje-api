@@ -16,6 +16,7 @@ final class ResultDto
      * @param  array<string, string>  $alternates
      * @param  MediaDto[]  $media
      * @param  CustomDesignHighlightDto[]  $highlights
+     * @param  ResultVariantDto[]  $variants
      */
     public function __construct(
         public string $id,
@@ -53,6 +54,7 @@ final class ResultDto
         public ?string $metaTitle = null,
         public array $highlights = [],
         public ?int $designId = null,
+        public array $variants = [],
     ) {}
 
     public function firstMedia(): ?MediaDto
@@ -130,6 +132,10 @@ final class ResultDto
                 $data['highlights'] ?? []
             ),
             designId: $data['design_id'] ?? null,
+            variants: array_map(
+                fn (array $row) => ResultVariantDto::fromArray($row),
+                $data['variants'] ?? []
+            ),
         );
     }
 }
